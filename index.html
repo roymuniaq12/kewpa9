@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borang Permohonan Pergerakan/Pinjaman Aset Alih (KEW.PA-9)</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 15mm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000;
+            background: #fff;
+            margin: 0 auto;
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 10pt;
+        }
+
+        .header-right {
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        .form-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 11pt;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 5px;
+            vertical-align: middle;
+        }
+
+        /* Top Info Table */
+        .info-table {
+            margin-bottom: 20px;
+        }
+        .info-table td {
+            height: 25px;
+            padding-left: 8px;
+        }
+        .info-table .label-col {
+            width: 18%;
+        }
+        .info-table .input-col {
+            width: 32%;
+        }
+
+        /* Main Table */
+        .main-table {
+            margin-bottom: -1px; /* merge borders */
+        }
+        .main-table th {
+            text-align: center;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+        .main-table td {
+            height: 25px; 
+        }
+        
+        /* Signatures Table */
+        .sig-table {
+            table-layout: fixed;
+        }
+        .sig-table td {
+            height: 140px;
+            padding: 15px 10px 10px 10px;
+            vertical-align: bottom;
+        }
+
+        .sig-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+            font-size: 10pt;
+        }
+        
+        .sig-line {
+            margin-bottom: 5px;
+            color: #000;
+        }
+        
+        .sig-text {
+            margin-bottom: 15px;
+        }
+
+        .sig-detail-row {
+            display: flex;
+            margin-bottom: 5px;
+            align-items: center;
+        }
+        .sig-detail-label {
+            width: 60px;
+            font-weight: bold;
+        }
+        .sig-detail-colon {
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        /* Input fields */
+        input[type="text"] {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: inherit;
+            background: transparent;
+            box-sizing: border-box;
+            padding: 2px;
+        }
+        .no-permohonan-input {
+            border: none;
+            border-bottom: 1px dotted #000;
+            width: 100px !important;
+            outline: none;
+            font-family: inherit;
+            font-size: inherit;
+            text-align: center;
+        }
+
+        /* Validation & Modal Styles */
+        .req-star {
+            color: red;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+        .error-bg {
+            background-color: #fee2e2 !important; /* light red */
+        }
+
+        /* Custom Modal Box */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: #fff; padding: 25px 30px; border-radius: 8px; max-width: 400px;
+            text-align: center; font-family: Arial, sans-serif; box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+        .modal-content h3 { margin-top: 0; color: #111827; font-size: 18px; margin-bottom: 10px; }
+        .modal-content p { color: #4b5563; line-height: 1.5; margin-bottom: 25px; font-size: 14px; }
+        .modal-btn {
+            background: #0ea5e9; color: white; border: none; padding: 10px 25px;
+            border-radius: 5px; cursor: pointer; font-size: 15px; font-weight: bold; transition: background 0.2s;
+        }
+        .modal-btn:hover { background: #0284c7; }
+
+        @media print {
+            body {
+                max-width: none;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .error-bg {
+                background-color: transparent !important;
+            }
+            input[type="text"] {
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <div>Pekeliling Perbendaharaan Malaysia</div>
+        <div class="header-right">
+            AM 2.4 Lampiran A<br><br>
+            <strong>KEW.PA-9</strong><br><br>
+            No. Permohonan : <input type="text" class="no-permohonan-input">
+        </div>
+    </div>
+
+    <div class="form-title">
+        BORANG PERMOHONAN PERGERAKAN/ PINJAMAN ASET ALIH
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td class="label-col"><strong>Nama Pemohon : <span class="req-star no-print">*</span></strong></td>
+            <td class="input-col"><input type="text" id="nama-pemohon"></td>
+            <td class="label-col"><strong>Tujuan : <span class="req-star no-print">*</span></strong></td>
+            <td class="input-col"><input type="text" id="tujuan"></td>
+        </tr>
+        <tr>
+            <td class="label-col"><strong>Jawatan : <span class="req-star no-print">*</span></strong></td>
+            <td class="input-col"><input type="text" id="jawatan"></td>
+            <td class="label-col"><strong>Tempat Digunakan: <span class="req-star no-print">*</span></strong></td>
+            <td class="input-col"><input type="text" id="tempat"></td>
+        </tr>
+        <tr>
+            <td class="label-col"><strong>Bahagian : <span class="req-star no-print">*</span></strong></td>
+            <td class="input-col"><input type="text" id="bahagian"></td>
+            <td class="label-col"><strong>Nama Pengeluar: <span class="req-star no-print">*</span></strong></td>
+            <td class="input-col"><input type="text" id="nama-pengeluar"></td>
+        </tr>
+    </table>
+
+    <table class="main-table">
+        <thead>
+            <tr>
+                <th rowspan="2" style="width: 4%;">Bil.</th>
+                <th rowspan="2" style="width: 15%;">No. Siri<br>Pendaftaran <span class="req-star no-print">*</span></th>
+                <th rowspan="2" style="width: 23%;">Keterangan Aset <span class="req-star no-print">*</span></th>
+                <th colspan="2">Tarikh</th>
+                <th rowspan="2" style="width: 9%;">(Lulus/<br>Tidak<br>Lulus)</th>
+                <th colspan="2">Tarikh</th>
+                <th rowspan="2" style="width: 11%;">Catatan</th>
+            </tr>
+            <tr>
+                <th style="width: 9%;">Dipinjam <span class="req-star no-print">*</span></th>
+                <th style="width: 10%;">Dijangka<br>Pulang <span class="req-star no-print">*</span></th>
+                <th style="width: 10%;">Dipulangkan</th>
+                <th style="width: 9%;">Diterima</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Baris 1: Diwajibkan diisi sekurang-kurangnya satu aset -->
+            <tr>
+                <td><input type="text" style="text-align: center;" value="1"></td>
+                <td id="td-siri-1"><input type="text" id="siri-1"></td>
+                <td id="td-ket-1"><input type="text" id="keterangan-1"></td>
+                <td id="td-pjm-1"><input type="text" id="tarikh-pinjam-1" placeholder="DD/MM/YYYY"></td>
+                <td id="td-plg-1"><input type="text" id="tarikh-pulang-1" placeholder="DD/MM/YYYY"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <!-- Baris 2 - 10: Pilihan (Optional) -->
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" style="text-align: center;"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+        </tbody>
+    </table>
+
+    <table class="sig-table">
+        <tr>
+            <td>
+                <div class="sig-block">
+                    <div class="sig-line">...................................................</div>
+                    <div class="sig-text">(Tandatangan Peminjam)</div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Nama</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Jawatan</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Tarikh</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                </div>
+            </td>
+            <td>
+                <div class="sig-block">
+                    <div class="sig-line">...................................................</div>
+                    <div class="sig-text">(Tandatangan Pelulus)</div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Nama</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Jawatan</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Tarikh</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="sig-block">
+                    <div class="sig-line">...................................................</div>
+                    <div class="sig-text">(Tandatangan Pemulang)</div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Nama</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Jawatan</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Tarikh</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                </div>
+            </td>
+            <td>
+                <div class="sig-block">
+                    <div class="sig-line">...................................................</div>
+                    <div class="sig-text">(Tandatangan Penerima)</div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Nama</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Jawatan</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                    <div class="sig-detail-row"><div class="sig-detail-label">Tarikh</div><div class="sig-detail-colon">:</div><div style="flex-grow: 1;"><input type="text"></div></div>
+                </div>
+            </td>
+        </tr>
+    </table>
+    
+    <div class="no-print" style="margin-top: 30px; text-align: center;">
+        <p style="margin-bottom: 10px; color: #dc2626; font-size: 14px;"><strong>* Arahan:</strong> Selepas selesai mengisi maklumat, sila tekan butang di bawah dan pilih <strong>'Save as PDF' (Simpan sebagai PDF)</strong>.</p>
+        <button onclick="validateAndPrint()" style="padding: 12px 25px; font-size: 16px; cursor: pointer; background: #0ea5e9; color: #fff; border: none; border-radius: 5px; font-weight:bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Cetak Borang (PDF)</button>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="modal-overlay no-print" style="display:none;">
+        <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <p id="modalMessage"></p>
+            <button class="modal-btn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let proceedToPrint = false;
+
+        function showModal(title, message, isSuccess) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalTitle').style.color = isSuccess ? '#059669' : '#dc2626'; // Green for success, Red for error
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('customModal').style.display = 'flex';
+            proceedToPrint = isSuccess;
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+            if (proceedToPrint) {
+                // Beri sedikit masa untuk popup tertutup sepenuhnya sebelum dialog cetak keluar
+                setTimeout(() => {
+                    window.print();
+                }, 300);
+            }
+        }
+
+        function validateAndPrint() {
+            const requiredFields = [
+                { id: 'nama-pemohon', parentClassCheck: false },
+                { id: 'tujuan', parentClassCheck: false },
+                { id: 'jawatan', parentClassCheck: false },
+                { id: 'tempat', parentClassCheck: false },
+                { id: 'bahagian', parentClassCheck: false },
+                { id: 'nama-pengeluar', parentClassCheck: false },
+                { id: 'siri-1', parentId: 'td-siri-1' },
+                { id: 'keterangan-1', parentId: 'td-ket-1' },
+                { id: 'tarikh-pinjam-1', parentId: 'td-pjm-1' },
+                { id: 'tarikh-pulang-1', parentId: 'td-plg-1' }
+            ];
+
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const el = document.getElementById(field.id);
+                const parentEl = field.parentId ? document.getElementById(field.parentId) : null;
+                
+                if (!el.value.trim()) {
+                    isValid = false;
+                    el.classList.add('error-bg');
+                    if (parentEl) parentEl.classList.add('error-bg');
+                } else {
+                    el.classList.remove('error-bg');
+                    if (parentEl) parentEl.classList.remove('error-bg');
+                }
+
+                // Add event listener to remove error background on typing
+                el.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        this.classList.remove('error-bg');
+                        if (parentEl) parentEl.classList.remove('error-bg');
+                    }
+                });
+            });
+
+            if (!isValid) {
+                showModal(
+                    "Borang Tidak Lengkap!", 
+                    "Sila lengkapkan semua maklumat pada ruangan yang bertanda wajib (*). Ruangan yang belum diisi telah diwarnakan merah.", 
+                    false
+                );
+            } else {
+                showModal(
+                    "Arahan Cetakan & Pengesahan", 
+                    "Sila pilih 'Save as PDF' (Simpan sebagai PDF) atau cetak borang ini.\n\nSila tandatangan dan hantar borang ini kepada pelulus untuk pengesahan selanjutnya.", 
+                    true
+                );
+            }
+        }
+    </script>
+</body>
+</html>
